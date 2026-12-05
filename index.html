@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聖誕樹名字牆</title>
+<style>
+:root{--night:#0a1730;--snow:#f6f1e4;--gold:#f2c14e;--berry:#b3263e;--fs:12px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--snow);font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;background:radial-gradient(ellipse at 50% -10%,#2a5499 0,var(--night) 62%) fixed;display:flex;flex-direction:column;align-items:center;padding:20px 14px 28px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 95px,#fffc,transparent),radial-gradient(2.5px 2.5px at 150px 20px,#fff9,transparent),radial-gradient(1.5px 1.5px at 60px 160px,#fff,transparent);background-size:200px 200px;animation:snow 16s linear infinite}
+@keyframes snow{to{background-position:0 200px}}
+@keyframes tw{50%{stroke-opacity:.25}}
+.l1,.l2{animation:tw 2.4s ease-in-out infinite}.l2{animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){body::before,.l1,.l2{animation:none}.orn{transition:none}}
+h1{font-size:1.7rem;font-weight:700;letter-spacing:.28em;margin:4px 0 2px;padding-left:.28em;text-shadow:0 2px 14px #0008}
+#count{opacity:.75;font-size:.9rem;letter-spacing:.08em;margin:0 0 8px}
+#stage{position:relative;width:min(100%,560px);aspect-ratio:100/110}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;font-size:var(--fs);white-space:nowrap;transition:left .45s ease,top .45s ease}
+.orn i{position:relative;width:1.3em;height:1.3em;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffb,#fff0 38%),currentColor;box-shadow:inset -2px -3px 5px #0006,0 0 10px currentColor}
+.orn i::before{content:"";position:absolute;left:50%;top:-.28em;width:.5em;height:.32em;margin-left:-.25em;border-radius:2px 2px 0 0;background:var(--gold)}
+.orn b{color:var(--snow);font-weight:500;background:#0a1730c0;padding:1px 7px;border-radius:7px;margin-top:3px;text-shadow:0 1px 2px #000a}
+.orn.me b{background:var(--gold);color:#3a2a00;text-shadow:none;font-weight:700}
+form{display:flex;gap:8px;width:min(100%,560px);margin:14px 0 4px;padding:10px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff22;backdrop-filter:blur(6px)}
+.field{position:relative;flex:1;min-width:0}
+input{width:100%;padding:11px 48px 11px 13px;border-radius:9px;border:1px solid #fff3;background:#0a173099;color:var(--snow);font:inherit}
+input::placeholder{color:#f6f1e48c}
+#n{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:.75rem;opacity:.6;font-variant-numeric:tabular-nums;pointer-events:none}
+button.pri{padding:0 18px;border:0;border-radius:9px;background:var(--gold);color:#3a2a00;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+button.pri:hover:not(:disabled){background:#ffd36e}
+button.sec{background:none;border:1px solid #fff4;color:var(--snow);border-radius:9px;padding:0 13px;font:inherit;cursor:pointer;white-space:nowrap}
+button.sec:hover:not(:disabled){background:#ffffff18}
+button:disabled{opacity:.4;cursor:default}
+input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#msg{min-height:1.3em;font-size:.85rem;color:#ffd7a8;margin:4px 0}
+#cfg{display:none;background:#ffffff14;border:1px dashed #ffffff55;padding:8px 14px;border-radius:10px;margin:6px 0;max-width:560px;font-size:.85rem}
+@media(max-width:420px){h1{font-size:1.4rem}form{padding:8px}}
+</style>
+</head>
+<body>
+<h1>聖誕樹名字牆</h1>
+<p id="count">連線中…</p>
+<div id="cfg">示範模式：尚未設定 Firebase（或無法連線），名字只存在這個瀏覽器。設定方式見 README。</div>
+<div id="stage">
+  <svg viewBox="0 0 100 110" aria-hidden="true">
+    <defs>
+      <linearGradient id="pine"><stop offset="0" stop-color="#15492f"/><stop offset=".5" stop-color="#2b8b5b"/><stop offset="1" stop-color="#175a3a"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="50" cy="104" rx="49" ry="5" fill="#e8eef8" opacity=".92"/>
+    <rect x="44" y="90" width="12" height="13" rx="1" fill="#5b3a22"/>
+    <path d="M50,8 L27,42 Q31.6,45.4 36.2,42 Q40.8,45.4 45.4,42 Q50.0,45.4 54.6,42 Q59.2,45.4 63.8,42 Q68.4,45.4 73.0,42 Z" fill="url(#pine)"/>
+    <path d="M50,24 L18,66 Q23.3,69.4 28.7,66 Q34.0,69.4 39.3,66 Q44.7,69.4 50.0,66 Q55.3,69.4 60.7,66 Q66.0,69.4 71.3,66 Q76.7,69.4 82.0,66 Z" fill="url(#pine)"/>
+    <path d="M50,42 L10,92 Q15.7,95.4 21.4,92 Q27.1,95.4 32.9,92 Q38.6,95.4 44.3,92 Q50.0,95.4 55.7,92 Q61.4,95.4 67.1,92 Q72.9,95.4 78.6,92 Q84.3,95.4 90.0,92 Z" fill="url(#pine)"/>
+    <g fill="none" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="0.01 4.4">
+      <path class="l1" d="M33,35 Q50,41 67,35 M24,58 Q50,66 76,58 M15,84 Q50,94 85,84" stroke="#ffe08a"/>
+      <path class="l2" d="M33,35 Q50,41 67,35 M24,58 Q50,66 76,58 M15,84 Q50,94 85,84" stroke="#ff9db0" stroke-dashoffset="2.2"/>
+    </g>
+    <circle cx="50" cy="8" r="9" fill="url(#glow)"/>
+    <polygon points="50,0 52.3,5.3 58,5.7 53.6,9.4 55,15 50,12 45,15 46.4,9.4 42,5.7 47.7,5.3" fill="#f2c14e"/>
+    <g><rect x="12" y="96" width="10" height="8" fill="#b3263e"/><rect x="16.2" y="96" width="1.6" height="8" fill="#f2c14e"/>
+       <rect x="77" y="97" width="9" height="7" fill="#2f6fb3"/><rect x="80.7" y="97" width="1.6" height="7" fill="#f6f1e4"/></g>
+  </svg>
+</div>
+<form id="f">
+  <div class="field"><input id="name" placeholder="輸入你的名字" autocomplete="off" aria-label="你的名字"><span id="n">0/20</span></div>
+  <button class="pri" type="submit" id="add">掛上去</button>
+  <button class="sec" type="button" id="del">撤除</button>
+  <button class="sec" type="button" id="ref" title="重新整理名單">↻</button>
+</form>
+<div id="msg" role="status"></div>
+
+<script type="module">
+import {firebaseConfig as C} from "./config.js";
+const $=s=>document.querySelector(s), MAX=20, K=C.apiKey, DB=C.databaseURL.replace(/\/$/,"");
+const stage=$("#stage"), msg=t=>$("#msg").textContent=t||"";
+let demo=K.startsWith("YOUR_"), sess=null, data={};
+try{sess=JSON.parse(localStorage.getItem("xmas-auth"))}catch{}
+let uid=demo?"demo":sess&&sess.uid;
+const L={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const hue=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h=Math.imul(h^(h>>>15),2246822507);return (h>>>0)%360};
+const cut=s=>Array.from(s.trim()).slice(0,MAX).join("");
+// 不使用 Firebase SDK，直接用 REST，8 秒沒回應就中止
+const j=async(url,o={})=>{const r=await fetch(url,{...o,signal:AbortSignal.timeout(8000)});const b=await r.json().catch(()=>null);if(!r.ok)throw new Error((b&&b.error&&(b.error.message||b.error))||r.status);return b};
+
+async function token(){
+  if(sess&&sess.exp>Date.now()+6e4) return sess.token;
+  let r;
+  if(sess&&sess.refresh){try{
+    r=await j(`https://securetoken.googleapis.com/v1/token?key=${K}`,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(sess.refresh)});
+    r={idToken:r.id_token,refreshToken:r.refresh_token,localId:r.user_id,expiresIn:r.expires_in};
+  }catch{}}
+  if(!r) r=await j(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${K}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({returnSecureToken:true})});
+  sess={token:r.idToken,refresh:r.refreshToken,uid:r.localId,exp:Date.now()+r.expiresIn*1000};
+  L.set("xmas-auth",sess); uid=sess.uid; return sess.token;
+}
+
+// 依加入順序由上而下排列：第 1 列 1 個、第 2 列 2 個、第 3 列 3 個……
+function render(){
+  stage.querySelectorAll(".orn").forEach(e=>e.remove());
+  const ids=Object.keys(data).sort((a,b)=>data[a].t-data[b].t||(a<b?-1:1)), n=ids.length;
+  $("#count").textContent=n?`已有 ${n} 個名字掛在樹上`:"樹上還沒有名字，當第一個吧";
+  const R=Math.max(1,Math.ceil((Math.sqrt(8*n+1)-1)/2));
+  stage.style.setProperty("--fs",Math.max(8,13-R*.45)+"px");
+  let k=0;
+  for(let r=1;r<=R&&k<n;r++){
+    const cnt=Math.min(r,n-k), y=R===1?32:22+(r-1)*66/(R-1), hw=(y-8)*.47-5;
+    for(let c=0;c<cnt;c++,k++){
+      const id=ids[k], el=document.createElement("div");
+      el.className="orn"+(id===uid?" me":"");
+      el.style.left=(cnt===1?50:50-hw+c*2*hw/(cnt-1))+"%"; el.style.top=y/110*100+"%";
+      const i=document.createElement("i"); i.style.color=`hsl(${hue(id)} 80% 62%)`;
+      const b=document.createElement("b"); b.textContent=data[id].name;
+      el.append(i,b); stage.append(el);
+    }
+  }
+  const mine=data[uid];
+  if(document.activeElement!==$("#name")) $("#name").value=mine?mine.name:"";
+  cnt(); $("#add").disabled=false; $("#del").disabled=!mine; $("#add").textContent=mine?"更新名字":"掛上去";
+}
+
+
+async function load(){
+  msg("讀取中…");
+  try{ data=(demo?L.get("xmas-demo"):await j(DB+"/ornaments.json"))||{}; if(!demo)L.set("xmas-cache",data); msg(""); }
+  catch(e){ msg("讀取失敗，請按 ↻ 重試（"+e.message+"）"); }
+  render();
+}
+async function write(rec){ // rec=null 代表撤除
+  if(demo){ rec?data[uid]=rec:delete data[uid]; L.set("xmas-demo",data); return; }
+  const t=await token(), url=`${DB}/ornaments/${uid}.json?auth=${t}`;
+  await j(url,rec?{method:"PUT",body:JSON.stringify(rec)}:{method:"DELETE"});
+  rec?data[uid]=rec:delete data[uid];
+}
+
+$("#f").onsubmit=async e=>{
+  e.preventDefault(); const name=cut($("#name").value);
+  if(!name) return msg("請輸入名字");
+  $("#add").disabled=true; msg("送出中…");
+  try{ const old=data[uid]; await write({name,t:old?old.t:Date.now()}); msg(old?"已更新":"已掛上樹"); }
+  catch(err){ msg("儲存失敗："+err.message); }
+  render();
+};
+$("#del").onclick=async()=>{ try{ await write(null); $("#name").value=""; msg("已撤除"); }catch(e){ msg("失敗："+e.message); } render(); };
+$("#ref").onclick=load;
+const cnt=()=>{const v=$("#name").value,a=Array.from(v);if(a.length>MAX)$("#name").value=a.slice(0,MAX).join("");$("#n").textContent=Math.min(a.length,MAX)+"/"+MAX};
+$("#name").addEventListener("input",cnt);
+
+if(demo) $("#cfg").style.display="block";
+else data=L.get("xmas-cache")||{};
+render(); load();
+</script>
+</body>
+</html>
